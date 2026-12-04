@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iDroid Emu</title>
+<meta name="description" content="Android apps on iPhone and iPad. A fork of Andarium with deeper iOS integration: folder-backed storage, WKWebView, a native home screen.">
+<meta name="theme-color" content="#1E1B4B">
+<link rel="canonical" href="https://idroid.iemu.app/">
+<link rel="alternate" hreflang="en" href="https://idroid.iemu.app/">
+<link rel="alternate" hreflang="zh-Hant" href="https://idroid.iemu.app/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://idroid.iemu.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="iDroid Emu">
+<meta property="og:description" content="Android apps on iPhone and iPad. A fork of Andarium with deeper iOS integration: folder-backed storage, WKWebView, a native home screen.">
+<meta property="og:url" content="https://idroid.iemu.app/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band">
+  <svg class="ghost" viewBox="0 0 1024 1024" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"><path d="M512 182L797.8 347V677L512 842L226.2 677V347Z"/><path d="M226.2 347L512 512L797.8 347M512 512V842"/></g></svg>
+<header class="bar">
+  <div class="wrap">
+    <div class="crumbs">
+<a href="https://iemu.app/" class="wordmark">iEmu</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">iDroid Emu</span>    </div>
+    <nav class="nav" aria-label="Page">
+      <a href="#changes">What&#39;s different</a>
+      <a href="#stack">How it fits</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/iemu-app/iDroid">GitHub</a>
+      <span class="langs">
+        <a href="./" lang="en" aria-current="true">English</a>
+        <a href="zh-hant/" lang="zh-Hant">繁體中文</a>
+      </span>
+    </nav>
+  </div>
+</header>  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">A fork of Andarium</p>
+        <h1>iDroid Emu</h1>
+        <p class="lede">Android apps on iPhone and iPad, running on a real Linux kernel inside an ordinary iOS app. No jailbreak.</p>
+        <div class="actions">
+          <span class="button soon">Download <small>coming soon</small></span>
+          <a class="button primary" href="https://github.com/iemu-app/iDroid">Source on GitHub</a>
+          <a class="button quiet" href="#changes">What&#39;s different</a>
+        </div>
+      </div>
+      <div class="art">
+        <img class="icon" src="assets/img/idroid-emu.svg" alt="iDroid Emu app icon: a cube whose edges spell E, i and D" width="240" height="240">
+      </div>
+    </div>
+    <ul class="facts">
+      <li><b>Android 17</b>LineageOS 24 with microG</li>
+      <li><b>iOS 26 or later</b>iPhone and iPad, A14 or M1 and newer</li>
+      <li><b>GPL-2.0-or-later</b>Open source</li>
+    </ul>
+  </div>
+</div>
+<main id="main">
+  <section class="section" id="origin" aria-labelledby="origin-title">
+    <div class="wrap origin">
+      <div>
+        <h2 id="origin-title">Built on Andarium</h2>
+        <p>iDroid Emu is a fork of <a href="https://github.com/imxieyi/Kernarium">Andarium</a>, the Android app of the Kernarium project. Kernarium runs a Linux kernel as ordinary code inside an iOS app, using User-Mode Linux, and boots Android on top of it. The kernel host, the CPU engines, the GPU path and the Android bring-up are upstream&#39;s work.</p>
+        <p>The fork starts from Andarium 1.1 and picks up later upstream changes. Its own effort goes into what sits between Android and iOS: where the data lives, what the home screen is, who renders web pages, and how Android reaches the things iOS already does well.</p>
+      </div>
+      <aside class="credit">
+        <h3>upstream</h3>
+        <p>Kernarium describes itself as a way to “run a real Linux kernel natively on iOS”. It is developed by imxieyi and contributors under GPL-2.0-or-later, and iDroid Emu publishes its changes under the same license.</p>
+        <p class="more"><a href="https://github.com/imxieyi/Kernarium">Kernarium on GitHub <span aria-hidden="true">→</span></a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="changes" aria-labelledby="changes-title">
+    <div class="wrap">
+      <h2 id="changes-title">What iDroid Emu changes</h2>
+      <p class="intro">Everything below is in the current build. Each item carries the name of its component, so you can find it in the source.</p>
+      <ul class="changes">
+        <li class="change">
+          <span class="tag">darwinfs</span>
+          <div>
+            <h3>Android&#39;s storage is folders, not a disk image</h3>
+            <p>Android&#39;s data lives in ordinary folders inside the app, served to the kernel by a new file system, <code>darwinfs</code>. Space is used only as files are written, and Android&#39;s shared storage shows up in the iOS Files app. File operations run on host worker threads, so a slow write does not stall Android.</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">WKWebView</span>
+          <div>
+            <h3>Web pages are rendered by iOS</h3>
+            <p>Android&#39;s WebView is backed by the system&#39;s WKWebView, and the bundled Chromium engine is gone. Apps that show web content get the iOS web engine and its updates, and the back swipe from the screen edge works over a page. Some corners are not bridged yet, such as pull to refresh and autofill inside a page.</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">IDroidLauncher</span>
+          <div>
+            <h3>A home screen that feels at home</h3>
+            <p>A native launcher replaces the stock one: an app grid with a dock, folders, widgets and an App Library. On iPad it adds recent apps in the dock, split screen and Slide Over, and a desktop mode with windows and a taskbar.</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">display</span>
+          <div>
+            <h3>The whole screen, around the island</h3>
+            <p>Android fills the entire display. Its status bar is laid out around the Dynamic Island or notch and the rounded corners, and you pick the resolution: native, half or quarter.</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">host services</span>
+          <div>
+            <h3>Android uses what iOS already has</h3>
+            <p>Android notifications appear as iOS notifications. Video plays in Picture in Picture with Now Playing controls. Sharing goes through the iOS share sheet in both directions, photos come from the iOS photo picker and can be saved to Photos, and files open in Quick Look.</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">input</span>
+          <div>
+            <h3>Your keyboard, your face, your Pencil</h3>
+            <p>The iOS keyboard is Android&#39;s input method, with the space-bar trackpad. Face ID or Touch ID answers as Android&#39;s fingerprint sensor, and Apple Pencil arrives as a stylus.</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">network</span>
+          <div>
+            <h3>The iOS network, directly</h3>
+            <p>Android&#39;s connections go straight through the iOS network stack with DNS from iOS, replacing the user-mode NAT in between.</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">microG</span>
+          <div>
+            <h3>LineageOS with microG</h3>
+            <p>The system is built from <a href="https://lineageos.org/">LineageOS</a> 24 with <a href="https://microg.org/">microG</a>, an open-source replacement for Google Play services that starts only when an app first asks for it. A browser is preinstalled.</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">aot</span>
+          <div>
+            <h3>More of the system translated ahead of time</h3>
+            <p>Upstream translates Android&#39;s system libraries ahead of time so they need no interpreter. The fork widens that set to the boot processes, the system server, the media codecs and the largest precompiled app code.</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">boot</span>
+          <div>
+            <h3>A shorter boot and a smaller system</h3>
+            <p>Parts of Android that have no use inside an app are removed or reduced to their interfaces: telephony, Bluetooth and NFC modules, the recovery system, 32-bit support and about thirty stock apps. Boot work that nothing needs is skipped.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="stack" aria-labelledby="stack-title">
+    <div class="wrap">
+      <h2 id="stack-title">How it fits together</h2>
+      <p class="intro">Three layers, each a real system and not an imitation of one.</p>
+      <div class="stack">
+        <svg viewBox="0 0 400 400" role="img" aria-label="Three stacked layers: Android on top, the Linux kernel in the middle, the iOS app at the bottom">
+          <path class="slab" d="M30 290L200 388L370 290"/>
+          <path class="slab" d="M30 200L200 298L370 200"/>
+          <path class="slab top" d="M30 110L200 12L370 110L200 208Z"/>
+          <ellipse class="dot" cx="200" cy="110" rx="30" ry="17"/>
+        </svg>
+        <ol class="layers">
+          <li>
+            <h3>Android</h3>
+            <p>LineageOS 24 with microG, plus the launcher and bridge apps from <a href="https://github.com/iemu-app/iDroidBridge">iDroidBridge</a> that connect Android to the host.</p>
+          </li>
+          <li>
+            <h3>Linux kernel</h3>
+            <p>A real Linux 6.18 kernel built as User-Mode Linux, so it runs as ordinary code inside the app, with no hypervisor.</p>
+          </li>
+          <li>
+            <h3>iOS app</h3>
+            <p>The host. It runs the kernel, draws Android&#39;s screen with Metal, and lends Android pieces of iOS: folders, WebKit, the camera, notifications.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <h2 id="download-title">Download</h2>
+      <p class="soon-line">Coming soon.</p>
+      <p class="intro">iDroid Emu is under active development and no build is published yet. Until one is, it can be built from source and sideloaded; the steps are in the <a href="https://github.com/iemu-app/iDroid">repository</a>.</p>
+      <dl class="specs">
+        <div>
+          <dt>runs on</dt>
+          <dd>iPhone and iPad<small>iOS 26 or later, A14 or M1 chip and newer</small></dd>
+        </div>
+        <div>
+          <dt>android</dt>
+          <dd>Android 17<small>LineageOS 24 with microG, 64-bit apps</small></dd>
+        </div>
+        <div>
+          <dt>license</dt>
+          <dd>GPL-2.0-or-later<small>The Android-side overlay in <a href="https://github.com/iemu-app/iDroidBridge">iDroidBridge</a> is Apache-2.0.</small></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/iemu-app/iDroid">iDroid (app)</a>
+      <a href="https://github.com/iemu-app/iDroidBridge">iDroidBridge (Android side)</a>
+      <a href="https://github.com/imxieyi/Kernarium">Kernarium (upstream)</a>
+      <a href="https://iemu.app/">iEmu</a>
+    </div>
+    <p>iDroid Emu is a fork of Andarium. It is not affiliated with Google, Apple, the LineageOS project or microG. Android is a trademark of Google LLC. iPhone, iPad, Face ID and Dynamic Island are trademarks of Apple Inc. These names only describe what the software works with.</p>
+  </div>
+</footer>
+</body>
+</html>

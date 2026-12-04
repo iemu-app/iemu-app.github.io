@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iDroid Emu</title>
+<meta name="description" content="在 iPhone 和 iPad 上執行 Android app。從 Andarium 分支出來，和 iOS 整合得更深：資料夾儲存、WKWebView、原生主畫面。">
+<meta name="theme-color" content="#1E1B4B">
+<link rel="canonical" href="https://idroid.iemu.app/zh-hant/">
+<link rel="alternate" hreflang="en" href="https://idroid.iemu.app/">
+<link rel="alternate" hreflang="zh-Hant" href="https://idroid.iemu.app/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://idroid.iemu.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="iDroid Emu">
+<meta property="og:description" content="在 iPhone 和 iPad 上執行 Android app。從 Andarium 分支出來，和 iOS 整合得更深：資料夾儲存、WKWebView、原生主畫面。">
+<meta property="og:url" content="https://idroid.iemu.app/zh-hant/">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="band">
+  <svg class="ghost" viewBox="0 0 1024 1024" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"><path d="M512 182L797.8 347V677L512 842L226.2 677V347Z"/><path d="M226.2 347L512 512L797.8 347M512 512V842"/></g></svg>
+<header class="bar">
+  <div class="wrap">
+    <div class="crumbs">
+<a href="https://iemu.app/zh-hant/" class="wordmark">iEmu</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">iDroid Emu</span>    </div>
+    <nav class="nav" aria-label="本頁">
+      <a href="#changes">主要改進</a>
+      <a href="#stack">架構</a>
+      <a href="#download">下載</a>
+      <a href="https://github.com/iemu-app/iDroid">GitHub</a>
+      <span class="langs">
+        <a href="../" lang="en">English</a>
+        <a href="../zh-hant/" lang="zh-Hant" aria-current="true">繁體中文</a>
+      </span>
+    </nav>
+  </div>
+</header>  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Andarium 的分支</p>
+        <h1>iDroid Emu</h1>
+        <p class="lede">在 iPhone 和 iPad 上執行 Android app。一個普通的 iOS app 裡跑著真正的 Linux 核心，不需要越獄。</p>
+        <div class="actions">
+          <span class="button soon">下載 <small>即將推出</small></span>
+          <a class="button primary" href="https://github.com/iemu-app/iDroid">GitHub 原始碼</a>
+          <a class="button quiet" href="#changes">主要改進</a>
+        </div>
+      </div>
+      <div class="art">
+        <img class="icon" src="../assets/img/idroid-emu.svg" alt="iDroid Emu 的 app 圖示：一個方塊，邊線組成 E、i、D" width="240" height="240">
+      </div>
+    </div>
+    <ul class="facts">
+      <li><b>Android 17</b>LineageOS 24 加 microG</li>
+      <li><b>iOS 26 以上</b>iPhone 和 iPad，A14 或 M1 以後的晶片</li>
+      <li><b>GPL-2.0-or-later</b>開放原始碼</li>
+    </ul>
+  </div>
+</div>
+<main id="main">
+  <section class="section" id="origin" aria-labelledby="origin-title">
+    <div class="wrap origin">
+      <div>
+        <h2 id="origin-title">建立在 Andarium 之上</h2>
+        <p>iDroid Emu 是 <a href="https://github.com/imxieyi/Kernarium">Andarium</a> 的分支。Andarium 是 Kernarium 專案的 Android app：Kernarium 用 User-Mode Linux，把 Linux 核心當成一般程式碼放在 iOS app 裡執行，再在上面開機進 Android。核心的宿主、CPU 引擎、GPU 路徑和 Android 的啟動，都是上游的成果。</p>
+        <p>這個分支從 Andarium 1.1 出發，並持續帶入上游後來的修改。我們自己的力氣花在 Android 和 iOS 之間：資料放在哪裡、主畫面長什麼樣、網頁由誰來畫，以及 Android 怎麼用上 iOS 本來就做得好的東西。</p>
+      </div>
+      <aside class="credit">
+        <h3>upstream</h3>
+        <p>Kernarium 的自我介紹是「在 iOS 上原生執行真正的 Linux 核心」。它由 imxieyi 和貢獻者開發，採用 GPL-2.0-or-later；iDroid Emu 的修改也以同樣的授權公開。</p>
+        <p class="more"><a href="https://github.com/imxieyi/Kernarium">GitHub 上的 Kernarium <span aria-hidden="true">→</span></a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="changes" aria-labelledby="changes-title">
+    <div class="wrap">
+      <h2 id="changes-title">主要改進</h2>
+      <p class="intro">相較於上游的 Andarium，iDroid Emu 做了這些改進，都已經在目前的版本裡。每一項都標上元件名稱，方便在原始碼裡找到。</p>
+      <ul class="changes">
+        <li class="change">
+          <span class="tag">darwinfs</span>
+          <div>
+            <h3>Android 的儲存空間是資料夾，不是磁碟映像檔</h3>
+            <p>Android 的資料放在 app 裡的一般資料夾，由新的檔案系統 <code>darwinfs</code> 提供給核心。檔案寫多少才佔多少空間，Android 的共用儲存空間也會出現在 iOS 的「檔案」app 裡。檔案操作在宿主的工作執行緒上進行，寫入變慢時不會卡住 Android。</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">WKWebView</span>
+          <div>
+            <h3>網頁交給 iOS 來畫</h3>
+            <p>Android 的 WebView 改由系統的 WKWebView 提供，原本內建的 Chromium 引擎拿掉了。顯示網頁的 app 用的就是 iOS 的網頁引擎，跟著 iOS 更新，在網頁上也能從螢幕邊緣滑動返回。還有幾處尚未接上，例如下拉重新整理和網頁內的自動填寫。</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">IDroidLauncher</span>
+          <div>
+            <h3>熟悉的主畫面</h3>
+            <p>原生的啟動器取代了原廠的：有 app 格線和 Dock、檔案夾、小工具和 App 資料庫。在 iPad 上，Dock 多了最近使用的 app，可以分割畫面和側拉，還有一個帶視窗和工作列的桌面模式。</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">display</span>
+          <div>
+            <h3>用滿整個螢幕，避開動態島</h3>
+            <p>Android 佔滿整個顯示區。狀態列會避開動態島或瀏海，也避開圓角；解析度可以選原生、二分之一或四分之一。</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">host services</span>
+          <div>
+            <h3>iOS 已經有的，Android 直接用</h3>
+            <p>Android 的通知會變成 iOS 的通知。影片可以用子母畫面播放，並出現在「播放中」的控制項。分享雙向都走 iOS 的分享選單，照片從 iOS 的照片選擇器挑選、也能存回「照片」，檔案可以用「快速查看」打開。</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">input</span>
+          <div>
+            <h3>你的鍵盤、你的臉、你的 Pencil</h3>
+            <p>iOS 的鍵盤就是 Android 的輸入法，空白鍵觸控板也能用。Face ID 或 Touch ID 充當 Android 的指紋感應器，Apple Pencil 則是觸控筆。</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">network</span>
+          <div>
+            <h3>直接使用 iOS 的網路</h3>
+            <p>Android 的連線直接走 iOS 的網路堆疊，DNS 也用 iOS 的，不再經過中間那層使用者模式的 NAT。</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">microG</span>
+          <div>
+            <h3>LineageOS 加 microG</h3>
+            <p>系統由 <a href="https://lineageos.org/">LineageOS</a> 24 加上 <a href="https://microg.org/">microG</a> 建置。microG 是 Google Play 服務的開源替代品，等到有 app 第一次需要時才啟動。系統預先裝好一個瀏覽器。</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">aot</span>
+          <div>
+            <h3>更多系統程式碼預先轉譯</h3>
+            <p>上游會預先轉譯 Android 的系統函式庫，執行時就不必經過直譯器。這個分支把範圍擴大到開機階段的程序、system server、媒體編解碼器，以及最大的幾份預先編譯的 app 程式碼。</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">boot</span>
+          <div>
+            <h3>開機更快，系統更小</h3>
+            <p>Android 裡在 app 中用不到的部分，不是拿掉就是只留介面：電話、藍牙和 NFC 模組、recovery 系統、32 位元支援，以及大約三十個原廠 app。沒有人需要的開機工作也省掉了。</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="stack" aria-labelledby="stack-title">
+    <div class="wrap">
+      <h2 id="stack-title">整體架構</h2>
+      <p class="intro">一共三層，每一層都是真正的系統，不是模仿出來的。</p>
+      <div class="stack">
+        <svg viewBox="0 0 400 400" role="img" aria-label="三層堆疊：最上面是 Android，中間是 Linux 核心，最下面是 iOS app">
+          <path class="slab" d="M30 290L200 388L370 290"/>
+          <path class="slab" d="M30 200L200 298L370 200"/>
+          <path class="slab top" d="M30 110L200 12L370 110L200 208Z"/>
+          <ellipse class="dot" cx="200" cy="110" rx="30" ry="17"/>
+        </svg>
+        <ol class="layers">
+          <li>
+            <h3>Android</h3>
+            <p>LineageOS 24 加 microG，再加上 <a href="https://github.com/iemu-app/iDroidBridge">iDroidBridge</a> 的啟動器和橋接 app，把 Android 接到宿主。</p>
+          </li>
+          <li>
+            <h3>Linux 核心</h3>
+            <p>真正的 Linux 6.18 核心，以 User-Mode Linux 的方式建置，所以能當成一般程式碼在 app 裡執行，不需要虛擬化功能。</p>
+          </li>
+          <li>
+            <h3>iOS app</h3>
+            <p>也就是宿主。它執行核心、用 Metal 畫出 Android 的畫面，並把 iOS 的東西借給 Android：資料夾、WebKit、相機、通知。</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <h2 id="download-title">下載</h2>
+      <p class="soon-line">即將推出。</p>
+      <p class="intro">iDroid Emu 還在積極開發中，目前還沒有發布編譯好的版本。在那之前，可以自己從原始碼編譯再側載安裝，步驟在<a href="https://github.com/iemu-app/iDroid">原始碼倉庫</a>裡。</p>
+      <dl class="specs">
+        <div>
+          <dt>runs on</dt>
+          <dd>iPhone 和 iPad<small>iOS 26 以上，A14 或 M1 以後的晶片</small></dd>
+        </div>
+        <div>
+          <dt>android</dt>
+          <dd>Android 17<small>LineageOS 24 加 microG，支援 64 位元 app</small></dd>
+        </div>
+        <div>
+          <dt>license</dt>
+          <dd>GPL-2.0-or-later<small><a href="https://github.com/iemu-app/iDroidBridge">iDroidBridge</a> 裡 Android 端的 overlay 採用 Apache-2.0。</small></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/iemu-app/iDroid">iDroid（app）</a>
+      <a href="https://github.com/iemu-app/iDroidBridge">iDroidBridge（Android 端）</a>
+      <a href="https://github.com/imxieyi/Kernarium">Kernarium（上游）</a>
+      <a href="https://iemu.app/zh-hant/">iEmu</a>
+    </div>
+    <p>iDroid Emu 是 Andarium 的分支，與 Google、Apple、LineageOS 專案和 microG 都沒有從屬關係。Android 是 Google LLC 的商標；iPhone、iPad、Face ID 和動態島（Dynamic Island）是 Apple Inc. 的商標。這裡提到這些名稱，只是為了說明軟體支援的對象。</p>
+  </div>
+</footer>
+</body>
+</html>
