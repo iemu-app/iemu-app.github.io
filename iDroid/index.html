@@ -78,7 +78,7 @@
   <section class="section" id="changes" aria-labelledby="changes-title">
     <div class="wrap">
       <h2 id="changes-title">What iDroid Emu changes</h2>
-      <p class="intro">Everything below is in the current build. Each item carries the name of its component, so you can find it in the source.</p>
+      <p class="intro">This is what iDroid Emu 1.0 adds to Andarium. Most of it is already in the source, and the rest is being finished for 1.0. Each item carries the name of its component, so you can find it there.</p>
       <ul class="changes">
         <li class="change">
           <span class="tag">darwinfs</span>
@@ -91,7 +91,7 @@
           <span class="tag">WKWebView</span>
           <div>
             <h3>Web pages are rendered by iOS</h3>
-            <p>Android&#39;s WebView is backed by the system&#39;s WKWebView, and the bundled Chromium engine is gone. Apps that show web content get the iOS web engine and its updates, and the back swipe from the screen edge works over a page. Some corners are not bridged yet, such as pull to refresh and autofill inside a page.</p>
+            <p>Android&#39;s WebView is backed by the system&#39;s WKWebView, and the bundled Chromium engine is gone. Apps that show web content get the iOS web engine and its updates, and the back swipe from the screen edge works over a page. A few things stay out of reach for now, such as autofill inside a page.</p>
           </div>
         </li>
         <li class="change">
@@ -112,7 +112,14 @@
           <span class="tag">host services</span>
           <div>
             <h3>Android uses what iOS already has</h3>
-            <p>Android notifications appear as iOS notifications. Video plays in Picture in Picture with Now Playing controls. Sharing goes through the iOS share sheet in both directions, photos come from the iOS photo picker and can be saved to Photos, and files open in Quick Look.</p>
+            <p>Android notifications appear as iOS notifications, location comes from iOS, and vibration plays through the Taptic Engine. Sharing goes through the iOS share sheet in both directions. An app that asks for a photo gets the iOS camera or the iOS photo picker, pictures can be saved to Photos, and files open in Quick Look.</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">media</span>
+          <div>
+            <h3>Video that keeps playing</h3>
+            <p>Full-screen video continues in iOS Picture in Picture, with Now Playing controls. AAC audio is decoded by iOS, next to upstream&#39;s hardware video decoding, and ClearKey-protected video plays.</p>
           </div>
         </li>
         <li class="change">
@@ -134,6 +141,13 @@
           <div>
             <h3>LineageOS with microG</h3>
             <p>The system is built from <a href="https://lineageos.org/">LineageOS</a> 24 with <a href="https://microg.org/">microG</a>, an open-source replacement for Google Play services that starts only when an app first asks for it. A browser is preinstalled.</p>
+          </div>
+        </li>
+        <li class="change">
+          <span class="tag">adb</span>
+          <div>
+            <h3>ADB on your terms</h3>
+            <p>A page in the app lists the computers allowed to debug Android over ADB and lets you add or remove them. You also choose the network port ADB listens on.</p>
           </div>
         </li>
         <li class="change">
