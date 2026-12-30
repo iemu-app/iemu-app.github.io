@@ -122,9 +122,9 @@ code {
 .button { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.25rem; border-radius: 999px; font-family: var(--font-display); font-weight: 700; font-size: var(--step-0); text-decoration: none; }
 .button.primary { background: var(--mint); color: var(--navy); }
 .button.primary:hover { background: #5BE3B3; }
-.button.soon { border: 1.5px dashed var(--band-line); padding: calc(0.7rem - 1.5px) calc(1.25rem - 1.5px); color: var(--on-band-2); cursor: default; }
-.button.soon small { font-family: var(--font-mono); font-weight: 400; font-size: var(--step--1); color: var(--mint); }
 .button.quiet { box-shadow: inset 0 0 0 1.5px var(--band-line); }
+.button.outline { box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink); }
+.button.outline:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
 .button.quiet:hover { box-shadow: inset 0 0 0 1.5px var(--on-band); }
 .facts { display: flex; flex-wrap: wrap; gap: 0.75rem 2.25rem; margin: 0; padding: 1.25rem 0 1.75rem; border-top: 1px solid var(--band-line); list-style: none; font-size: var(--step--1); color: var(--on-band-2); }
 .facts b { display: block; font-family: var(--font-display); font-size: var(--step-0); color: var(--on-band); }
@@ -162,9 +162,20 @@ code {
 .layers li:first-child::before { box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent); }
 .layers p { color: var(--ink-2); }
 
+/* A page of text */
+.page-head { padding-block: 3rem 3.25rem; }
+.page-head .lede { margin-top: 1.25rem; max-width: 40rem; font-size: var(--step-1); line-height: 1.5; color: var(--on-band-2); }
+.prose > * { max-width: 44rem; }
+.prose h2 { font-size: var(--step-2); }
+.prose h2:not(:first-child) { margin-top: 2.5rem; }
+.prose p { margin-top: 0.9rem; }
+.prose .date { margin-top: 2.5rem; font-size: var(--step--1); color: var(--ink-2); }
+
 /* Download */
-.soon-line { margin-top: 0.9rem; font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.2; color: var(--accent); }
-.section > .wrap > .soon-line + .intro { margin-top: 0.6rem; }
+.source-url { margin-top: 1.25rem; font-size: var(--step--1); color: var(--ink-2); }
+.source-url code { overflow-wrap: anywhere; }
+.notes { margin: 1.5rem 0 0; padding-left: 1.2rem; max-width: 44rem; }
+.notes li + li { margin-top: 0.5rem; }
 
 /* Requirements */
 .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.75rem 2.5rem; margin: 2.5rem 0 0; }

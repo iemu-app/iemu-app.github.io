@@ -43,8 +43,8 @@
         <h1>iDroid Emu</h1>
         <p class="lede">Android apps on iPhone and iPad, running on a real Linux kernel inside an ordinary iOS app. No jailbreak.</p>
         <div class="actions">
-          <span class="button soon">Download <small>coming soon</small></span>
-          <a class="button primary" href="https://github.com/iemu-app/iDroid">Source on GitHub</a>
+          <a class="button primary" href="#download">Download</a>
+          <a class="button quiet" href="https://github.com/iemu-app/iDroid">Source on GitHub</a>
           <a class="button quiet" href="#changes">What&#39;s different</a>
         </div>
       </div>
@@ -65,7 +65,7 @@
       <div>
         <h2 id="origin-title">Built on Andarium</h2>
         <p>iDroid Emu is a fork of <a href="https://github.com/imxieyi/Kernarium">Andarium</a>, the Android app of the Kernarium project. Kernarium runs a Linux kernel as ordinary code inside an iOS app, using User-Mode Linux, and boots Android on top of it. The kernel host, the CPU engines, the GPU path and the Android bring-up are upstream&#39;s work.</p>
-        <p>The fork starts from Andarium 1.1 and picks up later upstream changes. Its own effort goes into what sits between Android and iOS: where the data lives, what the home screen is, who renders web pages, and how Android reaches the things iOS already does well.</p>
+        <p>The fork started from Andarium 1.1 and iDroid Emu 1.0 includes upstream&#39;s work up to Andarium 1.3. Its own effort goes into what sits between Android and iOS: where the data lives, what the home screen is, who renders web pages, and how Android reaches the things iOS already does well.</p>
       </div>
       <aside class="credit">
         <h3>upstream</h3>
@@ -78,7 +78,7 @@
   <section class="section" id="changes" aria-labelledby="changes-title">
     <div class="wrap">
       <h2 id="changes-title">What iDroid Emu changes</h2>
-      <p class="intro">This is what iDroid Emu 1.0 adds to Andarium. Most of it is already in the source, and the rest is being finished for 1.0. Each item carries the name of its component, so you can find it there.</p>
+      <p class="intro">This is what iDroid Emu 1.0 changes in Andarium. Each item carries the name of its component, so you can find it there.</p>
       <ul class="changes">
         <li class="change">
           <span class="tag">darwinfs</span>
@@ -144,6 +144,13 @@
           </div>
         </li>
         <li class="change">
+          <span class="tag">KernelSU</span>
+          <div>
+            <h3>Root, if you want it</h3>
+            <p>Root is off unless you turn it on. Then the kernel lets the official KernelSU manager decide which apps may use it, in place of upstream&#39;s Magisk.</p>
+          </div>
+        </li>
+        <li class="change">
           <span class="tag">adb</span>
           <div>
             <h3>ADB on your terms</h3>
@@ -161,7 +168,7 @@
           <span class="tag">boot</span>
           <div>
             <h3>A shorter boot and a smaller system</h3>
-            <p>Parts of Android that have no use inside an app are removed or reduced to their interfaces: telephony, Bluetooth and NFC modules, the recovery system, 32-bit support and about thirty stock apps. Boot work that nothing needs is skipped.</p>
+            <p>Parts of Android that have no use inside an app are removed or reduced to their interfaces: telephony and NFC, the recovery system and about thirty stock apps. Boot work that nothing needs is skipped.</p>
           </div>
         </li>
       </ul>
@@ -200,8 +207,21 @@
   <section class="section" id="download" aria-labelledby="download-title">
     <div class="wrap">
       <h2 id="download-title">Download</h2>
-      <p class="soon-line">Coming soon.</p>
-      <p class="intro">iDroid Emu is under active development and no build is published yet. Until one is, it can be built from source and sideloaded; the steps are in the <a href="https://github.com/iemu-app/iDroid">repository</a>.</p>
+      <p class="intro">Install it with <a href="https://altstore.io/">AltStore</a> Classic or <a href="https://sidestore.io/">SideStore</a>. Add the source once, and new versions show up there.</p>
+      <div class="actions">
+        <a class="button primary" href="altstore://source?url=https://idroid.iemu.app/altstore/classic.json">Add to AltStore</a>
+        <a class="button outline" href="sidestore://source?url=https://idroid.iemu.app/altstore/classic.json">Add to SideStore</a>
+        <a class="button outline" href="https://github.com/iemu-app/iDroid/releases">Get the IPA from GitHub</a>
+      </div>
+      <p class="source-url">Source address: <code>https://idroid.iemu.app/altstore/classic.json</code></p>
+      <ul class="notes">
+        <li>The download is about 1.4 GB. Android is in it; there is nothing else to download.</li>
+        <li>A free Apple ID works, but the app expires after 7 days and must be refreshed in AltStore or SideStore.</li>
+        <li>Android gets less memory when the tool drops the increased memory limit. AltStore 2.2 or later keeps it; SideStore doesn&#39;t by default.</li>
+        <li>JIT is optional: open iDroid Emu from StikDebug to use it.</li>
+        <li>Apps that ask Google for a certified device, such as some banking apps, don&#39;t work.</li>
+        <li>A version for AltStore PAL in the European Union is planned.</li>
+      </ul>
       <dl class="specs">
         <div>
           <dt>runs on</dt>
@@ -209,7 +229,7 @@
         </div>
         <div>
           <dt>android</dt>
-          <dd>Android 17<small>LineageOS 24 with microG, 64-bit apps</small></dd>
+          <dd>Android 17<small>LineageOS 24 with microG, 64-bit and 32-bit apps</small></dd>
         </div>
         <div>
           <dt>license</dt>
@@ -225,6 +245,7 @@
       <a href="https://github.com/iemu-app/iDroid">iDroid (app)</a>
       <a href="https://github.com/iemu-app/iDroidBridge">iDroidBridge (Android side)</a>
       <a href="https://github.com/imxieyi/Kernarium">Kernarium (upstream)</a>
+      <a href="privacy/">Privacy</a>
       <a href="https://iemu.app/">iEmu</a>
     </div>
     <p>iDroid Emu is a fork of Andarium. It is not affiliated with Google, Apple, the LineageOS project or microG. Android is a trademark of Google LLC. iPhone, iPad, Face ID and Dynamic Island are trademarks of Apple Inc. These names only describe what the software works with.</p>

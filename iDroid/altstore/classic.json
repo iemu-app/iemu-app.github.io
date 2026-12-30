@@ -1,0 +1,70 @@
+{
+  "name": "iDroid Emu",
+  "subtitle": "Android apps on iPhone and iPad",
+  "description": "iDroid Emu runs Android apps on iPhone and iPad. This is the version for AltStore Classic and SideStore.",
+  "iconURL": "https://idroid.iemu.app/altstore/icon.png",
+  "website": "https://idroid.iemu.app/",
+  "tintColor": "#1E1B4B",
+  "apps": [
+    {
+      "name": "iDroid Emu",
+      "bundleIdentifier": "app.iemu.idroid",
+      "developerName": "iEmu",
+      "subtitle": "Android apps on iPhone and iPad",
+      "localizedDescription": "iDroid Emu runs Android apps on iPhone and iPad, on a real Linux kernel inside an ordinary iOS app. It is a fork of Andarium by imxieyi, with a deeper integration with iOS: Android's files show up in the Files app, web pages are rendered by iOS, and notifications, location, the camera, sharing and the network come from iOS.\n\nAndroid 17 (LineageOS 24 with microG) is in the app. It needs iOS 26 or later and an A14 or M1 chip or newer. With a free Apple ID, Android may get less memory. JIT is optional.\n\nThe source code is at github.com/iemu-app/iDroid, under GPL-2.0-or-later. iDroid Emu is not affiliated with Google, Apple, the LineageOS project or microG.",
+      "iconURL": "https://idroid.iemu.app/altstore/icon.png",
+      "tintColor": "#1E1B4B",
+      "category": "utilities",
+      "screenshots": [
+        {
+          "imageURL": "https://idroid.iemu.app/altstore/screens/iphone-1-home.png",
+          "width": 660,
+          "height": 1434
+        },
+        {
+          "imageURL": "https://idroid.iemu.app/altstore/screens/iphone-2-web.png",
+          "width": 660,
+          "height": 1434
+        },
+        {
+          "imageURL": "https://idroid.iemu.app/altstore/screens/iphone-3-settings.png",
+          "width": 660,
+          "height": 1434
+        },
+        {
+          "imageURL": "https://idroid.iemu.app/altstore/screens/iphone-4-library.png",
+          "width": 660,
+          "height": 1434
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "60",
+          "date": "2026-12-30",
+          "localizedDescription": "The first release of iDroid Emu, with upstream's work up to Andarium 1.3.\n\nAndroid's files show up in the Files app, web pages are rendered by iOS, and a native home screen brings widgets, an App Library and, on iPad, split screen and a desktop mode. Notifications, location, the camera, sharing, Picture in Picture and the network come from iOS.",
+          "downloadURL": "https://github.com/iemu-app/iDroid/releases/download/v1.0/iDroidEmu-1.0.ipa",
+          "size": 1428758780,
+          "minOSVersion": "26.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "iDroid Emu uses Bluetooth only when you turn on Bluetooth LE, so that apps in the virtual machine can use it.",
+          "NSCameraUsageDescription": "iDroid Emu uses the camera when you turn on Camera, so that apps in the virtual machine can use it, and when an app in Android asks you to take a photo or a video.",
+          "NSFaceIDUsageDescription": "When an app in Android asks you to confirm it’s you, such as to unlock a password manager, iDroid Emu uses Face ID.",
+          "NSLocalNetworkUsageDescription": "Apps running in iDroid Emu use this to connect to devices on your local network, such as printers, media servers and computers, and ADB over network uses it to let a computer on your network connect to iDroid Emu. Internet access doesn't need it.",
+          "NSLocationWhenInUseUsageDescription": "iDroid Emu shares this device's location with the virtual machine when you turn on Location, and with the apps in Android that you let use it, while iDroid Emu is open. The weather widget, once you add it to Android's Home, sends an approximate location to Open-Meteo.",
+          "NSMicrophoneUsageDescription": "iDroid Emu records from the microphone only when you turn on Microphone, so that apps in the virtual machine can use it.",
+          "NSPhotoLibraryAddUsageDescription": "Photos and videos saved in Android, such as screenshots, go to your photo library."
+        }
+      }
+    }
+  ],
+  "news": []
+}
