@@ -39,12 +39,12 @@
       ],
       "versions": [
         {
-          "version": "1.0",
-          "buildVersion": "60",
-          "date": "2026-12-30",
-          "localizedDescription": "The first release of iDroid Emu, with upstream's work up to Andarium 1.3.\n\nAndroid's files show up in the Files app, web pages are rendered by iOS, and a native home screen brings widgets, an App Library and, on iPad, split screen and a desktop mode. Notifications, location, the camera, sharing, Picture in Picture and the network come from iOS.",
-          "downloadURL": "https://github.com/iemu-app/iDroid/releases/download/v1.0/iDroidEmu-1.0.ipa",
-          "size": 1428758780,
+          "version": "1.3.1",
+          "buildVersion": "67",
+          "date": "2027-01-02",
+          "localizedDescription": "The first release of iDroid Emu, with upstream's work up to Andarium 1.3.\n\nAndroid's files show up in the Files app, web pages are rendered by iOS, and a native home screen brings widgets, a search, an App Library and, on iPad, split screen and a desktop mode. Notifications, location, the camera, sharing, Picture in Picture and the network come from iOS.",
+          "downloadURL": "https://github.com/iemu-app/iDroid/releases/download/v1.3.1/iDroidEmu-1.3.1.ipa",
+          "size": 1456454084,
           "minOSVersion": "26.0"
         }
       ],

@@ -65,7 +65,7 @@
       <div>
         <h2 id="origin-title">建立在 Andarium 之上</h2>
         <p>iDroid Emu 是 <a href="https://github.com/imxieyi/Kernarium">Andarium</a> 的分支。Andarium 是 Kernarium 專案的 Android app：Kernarium 用 User-Mode Linux，把 Linux 核心當成一般程式碼放在 iOS app 裡執行，再在上面開機進 Android。核心的宿主、CPU 引擎、GPU 路徑和 Android 的啟動，都是上游的成果。</p>
-        <p>這個分支從 Andarium 1.1 出發，iDroid Emu 1.0 已帶入上游到 Andarium 1.3 為止的成果。我們自己的力氣花在 Android 和 iOS 之間：資料放在哪裡、主畫面長什麼樣、網頁由誰來畫，以及 Android 怎麼用上 iOS 本來就做得好的東西。</p>
+        <p>這個分支從 Andarium 1.1 出發，iDroid Emu 1.3.1 已帶入上游到 Andarium 1.3 為止的成果。我們自己的力氣花在 Android 和 iOS 之間：資料放在哪裡、主畫面長什麼樣、網頁由誰來畫，以及 Android 怎麼用上 iOS 本來就做得好的東西。</p>
       </div>
       <aside class="credit">
         <h3>upstream</h3>
@@ -78,7 +78,7 @@
   <section class="section" id="changes" aria-labelledby="changes-title">
     <div class="wrap">
       <h2 id="changes-title">主要改進</h2>
-      <p class="intro">這是 iDroid Emu 1.0 相較於上游 Andarium 的改進。每一項都標上元件名稱，方便在原始碼裡找到。</p>
+      <p class="intro">這是 iDroid Emu 1.3.1 相較於上游 Andarium 的改進。每一項都標上元件名稱，方便在原始碼裡找到。</p>
       <ul class="changes">
         <li class="change">
           <span class="tag">darwinfs</span>
@@ -98,7 +98,7 @@
           <span class="tag">IDroidLauncher</span>
           <div>
             <h3>熟悉的主畫面</h3>
-            <p>原生的啟動器取代了原廠的：有 app 格線和 Dock、檔案夾、小工具和 App 資料庫。在 iPad 上，Dock 多了最近使用的 app，可以分割畫面和側拉，還有一個帶視窗和工作列的桌面模式。</p>
+            <p>原生的啟動器取代了原廠的：有 app 格線和 Dock、檔案夾、小工具、搜尋和 App 資料庫，動起來和 iOS 一樣。在 iPad 上，Dock 多了最近使用的 app，可以分割畫面和側拉，還有一個帶視窗和工作列的桌面模式。</p>
           </div>
         </li>
         <li class="change">
@@ -168,7 +168,7 @@
           <span class="tag">boot</span>
           <div>
             <h3>開機更快，系統更小</h3>
-            <p>Android 裡在 app 中用不到的部分，不是拿掉就是只留介面：電話和 NFC、recovery 系統，以及大約三十個原廠 app。沒有人需要的開機工作也省掉了。</p>
+            <p>Android 裡在 app 中用不到的部分，不是拿掉就是只留介面：電話和 NFC、recovery 系統，以及大約三十個原廠 app。沒有人需要的開機工作也省掉了；每次開機都會用到的檔案直接從 app 裡原地讀取，不必先解壓到 Android 的記憶體。</p>
           </div>
         </li>
       </ul>
@@ -215,7 +215,7 @@
       </div>
       <p class="source-url">來源網址： <code>https://idroid.iemu.app/altstore/classic.json</code></p>
       <ul class="notes">
-        <li>下載大小約 1.4 GB，Android 已經包含在內，不用另外下載。</li>
+        <li>下載大小約 1.5 GB，Android 已經包含在內，不用另外下載。</li>
         <li>免費的 Apple ID 也能安裝，但 app 7 天後會過期，要在 AltStore 或 SideStore 裡重新整理。</li>
         <li>側載工具沒有保留「提高記憶體上限」的權限時，Android 能用的記憶體比較少。AltStore 2.2 以後會保留，SideStore 預設不會。</li>
         <li>JIT 是選用的：從 StikDebug 打開 iDroid Emu 就會使用。</li>
